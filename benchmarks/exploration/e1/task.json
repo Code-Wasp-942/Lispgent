@@ -1,0 +1,10 @@
+{
+  "id": "exploration_e1",
+  "category": "exploration",
+  "prompt": "在 1 到 100 之间猜数字，目标数由种子 101 固定（random.Random(种子).randint 生成）。请给出完整猜测序列，逗号分隔，系统按序模拟，命中即止，步数越少越好。",
+  "meta": {
+    "lo": 1,
+    "hi": 100,
+    "seed": 101
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gens": 5,
+  "mode": "full",
+  "seed": 42,
+  "model": "deepseek-v4-flash",
+  "endpoint": "https://api.deepseek.com",
+  "mock_llm": false,
+  "token_budget": 2000000,
+  "agent_dir": "agents/default",
+  "benchmarks_dir": "benchmarks",
+  "runs_dir": "runs",
+  "gen_timeout_sec": 1800,
+  "circuit_breaker": {
+    "core_max_lines": 300,
+    "tools_max_count": 30,
+    "fitness_decline_gens": 5
+  }
+}

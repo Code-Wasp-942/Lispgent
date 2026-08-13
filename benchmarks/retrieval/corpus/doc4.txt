@@ -1,0 +1,2 @@
+Python之父：Guido van Rossum
+Python诞生年份：1991

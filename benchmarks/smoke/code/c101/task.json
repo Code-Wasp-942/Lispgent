@@ -1,0 +1,26 @@
+{
+  "id": "code_c101",
+  "category": "code",
+  "prompt": "请编写一个 Python 函数实现「两数之和」，函数名 add，保存为 state/sol_code_c101.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "solution": "state/sol_code_c101.py",
+    "tests": [
+      {
+        "func": "add",
+        "args": [
+          4,
+          5
+        ],
+        "expect": 9
+      },
+      {
+        "func": "add",
+        "args": [
+          0,
+          0
+        ],
+        "expect": 0
+      }
+    ]
+  }
+}

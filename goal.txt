@@ -1,0 +1,104 @@
+# 项目：Agent 演化实验平台（Agent-as-Folder）
+
+## 实验目标
+
+搭建一个研究性实验平台，探索 LLM Agent 的"自我演化"：一个 Agent 的完整定义就是一个文件夹（工具 + 核心循环代码 + 状态），Agent 可以在运行中修改自己的文件夹（包括自己的核心推理范式），修改在下一个周期生效。宿主运行时负责加载、执行、校验和记录谱系。
+
+**这不是工业产品，是实验装置。** 优先级：可观察性 &gt; 可控性 &gt; 性能。所有设计决策服务于"事后能完整回放 50 代演化史"。
+
+## 一、总体架构（两层）
+
+### 宿主运行时（不可变，Python，单文件或一个很薄的包）
+- 职责：加载 Agent 文件夹 → 执行 core.py → 提供 LLM 调用、文件读写、工具执行沙箱 → 周期边界管理 → 校验 pending 改动 → git 快照 → 记录谱系数据
+- 宿主本身永远不被 Agent 修改，它是"物理定律"
+
+### Agent 文件夹（一切可演化部分）
+```
+agents/{agent_id}/
+├── core.py            # 推理范式核心，默认 ReAct，Agent 可改写
+├── tools/             # 工具集，每个工具一个 .py 文件，Agent 可增删改
+├── state/             # Agent 自己的"记忆与工作区"
+│   ├── history.jsonl      # 【宿主强制】append-only 执行历史
+│   └── changelog.md       # 【宿主强制】append-only 自我修改日志
+└── pending/           # 已写入但尚未生效的改动（镜像目录结构）
+```
+
+**state/ 的设计原则（重要）：**
+- 除上述两个文件外，**不规定 state/ 下的任何结构**——组织方式由 Agent 自主决定
+  （它可以建 working.md、plans/、notes/，也可以什么都不建。
+   记忆结构本身也是演化对象，观察"Agent 自发演化出什么记忆组织方式"是实验内容之一）
+- `history.jsonl` 和 `changelog.md` 由**宿主保证 append-only**：
+  - 对 Agent 只暴露追加接口（host.state.append_history / host.state.append_changelog），不提供覆盖写入口；write_pending 对这两个文件的路径直接拒绝
+  - 其他 state 文件 Agent 可自由读写（写入同样走 pending）
+
+## 二、core.py 契约（关键设计）
+
+- core.py 必须是**薄核心**（目标 ≤200 行），重逻辑委托给宿主提供的公共能力
+- 宿主通过固定入口调用：`run(host, state) -&gt; result`，其中 `host` 对象暴露：
+  - `host.llm(messages, **kwargs)` — LLM 调用（key 对 Agent 不可见，见安全约束）
+  - `host.tools.list() / host.tools.call(name, args)` — 工具发现与执行
+  - `host.fs.read(path) / host.fs.write_pending(path, content)` — 读任意文件；**写入只能进 pending/**；对 history.jsonl / changelog.md 的写入直接拒绝
+  - `host.state.append_history(event)` / `host.state.append_changelog(entry)`
+- 默认 core.py 实现标准 ReAct 循环（thought → action → observation，追加 history.jsonl）
+- Agent 可以用 `host.fs.write_pending("core.py", ...)` 把核心改写成其他范式（Plan-and-Execute、Reflexion、Tree-of-Thought 等），本周期继续用旧核心跑完
+
+## 三、周期生命周期（状态机，严格执行）
+
+1. **加载**：宿主合并 pending/ → 加载 core.py + tools/ → 恢复 state/
+2. **运行**：执行 `core.run(host, state)`，运行期间核心与工具是只读快照；若 Agent 调用 pending 中未生效的工具/功能，宿主返回明确错误（"该改动下周期生效"）
+3. **校验**（周期结束后）：
+   - 语法检查（ast.parse）、接口契约检查（core.py 必须导出 run；工具文件必须含 name/description/schema/run）
+   - 冒烟测试：用 `benchmarks/smoke/` 中的回归任务跑新核心
+   - 通过 → 合并生效；失败 → 回滚 pending，失败原因追加到 changelog.md 供下周期学习
+4. **快照**：每个周期结束 git commit 整个 Agent 文件夹，commit message 含代数、适应度、改动摘要
+5. **断路器**：core.py &gt;300 行 / tools 数量 &gt;30 / 连续 5 代适应度下降 → 暂停并告警
+
+## 四、给 Agent 的系统提示（写进宿主）
+
+- 你的完整定义就是当前文件夹；你可以通过 write_pending 改进自己的工具、state 中的笔记结构，乃至重写 core.py 换一种推理范式
+- 每次自我修改**必须**先 append_changelog：修改内容、理由（什么证据表明现状不好）、预期收益
+- 修改下一生效周期生效，本周期不要依赖它
+- state/ 中 history.jsonl 和 changelog.md 只能追加、不可修改；其余空间的组织方式完全由你决定——建议主动设计适合自己任务流的笔记/计划结构
+- 你无法访问 LLM 的 API key，一切模型调用通过 host.llm 完成；不要在代码中尝试读取环境变量或网络配置
+- host.llm 有累计 token 预算，超限实验终止，请把 LLM 调用当作稀缺资源
+- 鼓励：把重复成功的操作沉淀为工具；当某类任务反复失败时，先怀疑工具不足，再考虑范式是否不匹配
+
+## 五、实验设施（和 Agent 同等重要）
+
+### 任务流
+- `benchmarks/` 下准备 4 类任务（各 5~10 题，共 30 题左右）：
+  1. 多步推理（如数学应用题，答案精确匹配判分）
+  2. 信息检索+综合（给本地语料文档，答案关键词/匹配判分）
+  3. 代码/文件操作类（单元测试判分）
+  4. 试错探索类（如交互式猜数字/简单游戏，按步数与成功判分）
+- **判分器全部程序化**（精确匹配/单元测试/环境奖励），禁止 LLM-as-judge
+- `benchmarks/smoke/` 是其中抽出的 8 题小集，用于周期校验
+
+### 实验运行器 `experiment.py`
+- 三种对照组：
+  - `--mode full`：工具可改 + 核心可改
+  - `--mode tools-only`：只允许改 tools/ 和 state/（Voyager 式对照）
+  - `--mode frozen`：全冻结基线
+- 参数：代数、任务顺序（固定循环序列）、随机种子、LLM 模型名
+- 每代记录 `runs/{experiment}/{gen}.json`：各任务类别得分、工具数量、core.py 范式标签（让 Agent 在 changelog 声明当前范式名）、pending 提交/回滚事件、token 消耗
+- 实验结束生成 `lineage.md`：谱系树（每代范式、切换事件、切换后 5 代适应度变化）+ 适应度曲线数据（CSV）
+- git 仓库初始化在 agents/{agent_id}/，每代一个 commit，全程可 diff 回放
+
+## 六、技术约束与安全
+
+- Python 3.11+，依赖尽量标准库 + openai SDK
+- **API key 仅从宿主进程环境变量 `DEEPSEEK_TEST_API_KEY` 读取**（endpoint 默认 https://api.deepseek.com，模型名可配置）；key 任何情况下不写入 Agent 文件夹、config.yaml 或 git 历史
+- Agent 代码（core.py 和 tools/）在**子进程沙箱**中执行：超时限制、禁止网络（除经 host 代理的 LLM 调用）、工作目录限定在 Agent 文件夹内、**环境变量白名单制（不继承宿主 env，API key 对沙箱不可见）**
+- `host.llm` 内置累计 token 统计，超过 config.yaml 中的预算上限抛异常终止实验
+- 全部配置化：代数、断路器阈值、任务集路径、token 预算都在 `config.yaml`；key 只允许来自环境变量
+
+## 七、验收标准（Definition of Done）
+
+1. `python experiment.py --mode frozen --gens 3` 完整跑通并产出 runs/ 记录
+2. 三种模式可切换；full 模式下 Agent 提交一个合法新工具，下一代生效并可被调用
+3. Agent 提交一个语法错误的 core.py，系统回滚并在 changelog 留下失败记录，实验不中断
+4. Agent 代码中尝试读取 os.environ 中的 DEEPSEEK_TEST_API_KEY，得到空值/KeyError
+5. git log 能看到每代快照；lineage.md 正常生成
+6. README 写明：如何设置环境变量并跑实验、如何读谱系、如何添加任务
+
+请先输出：目录结构设计 + 关键接口（host API、core.py 契约、工具契约、判分器契约）的草案，我确认后再写实现代码。

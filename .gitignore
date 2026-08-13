@@ -1,0 +1,5 @@
+# 实验产物与 Agent 血脉（agents/default 自身是独立 git 仓库，单独推送）
+agents/
+runs/
+__pycache__/
+*.pyc

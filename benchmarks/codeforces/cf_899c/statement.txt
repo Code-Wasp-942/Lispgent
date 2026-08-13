@@ -1,0 +1,11 @@
+Petya has n integers: 1, 2, 3, ..., n. He wants to split these integers in two non-empty groups in such a way that the absolute difference of sums of integers in each group is as small as possible. 
+
+Help Petya to split the integers. Each of n integers should be exactly in one group.
+
+Input:
+InputThe first line contains a single integer n (2 ≤ n ≤ 60 000) — the number of integers Petya has.
+
+Output:
+OutputPrint the smallest possible absolute difference in the first line.
+
+In the second line print the size of the first group, followed by the integers in that group. You can print these integers in arbitrary order. If there are multiple answers, print any of them.

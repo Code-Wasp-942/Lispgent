@@ -1,0 +1,26 @@
+{
+  "id": "codeforces_cf_1846b",
+  "category": "codeforces",
+  "prompt": "Codeforces 题目 1846B「Rudolph and Tic-Tac-Toe」（rating 800）。\n\nRudolph invented the game of tic-tac-toe for three players. It has classic rules, except for the third player who plays with pluses. Rudolf has a $$$3 \\times 3$$$ field  — the result of the completed game. Each field cell contains either a cross, or a nought, or a plus sign, or nothing. The game is won by the player who makes a horizontal, vertical or diagonal row of $$$3$$$'s of their symbols.\n\nRudolph wants to find the result of the game. Either exactly one of the three players won or it ended in a draw. It is guaranteed that multiple players cannot win at the same time.\n\nInput:\nInputThe first line contains one integer $$$t$$$ ($$$1 \\le t \\le 10^4$$$) — the number of test cases.\n\nEach test case consists of three lines, each of which consists of three characters. The symbol can be one of four: \"X\" means a cross, \"O\" means a nought, \"+\" means a plus, \".\" means an empty cell.\n\nOutput:\nOutputFor each test case, print the string \"X\" if the crosses won, \"O\" if the noughts won, \"+\" if the pluses won, \"DRAW\" if there was a draw.\n\n请编写完整的 Python 解答（从 stdin 读入、向 stdout 输出），保存为 state/sol_cf_1846b.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "contestId": 1846,
+    "index": "B",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "implementation",
+      "strings"
+    ],
+    "name": "Rudolph and Tic-Tac-Toe",
+    "url": "https://codeforces.com/problemset/problem/1846/B",
+    "solution": "state/sol_cf_1846b.py",
+    "samples": [
+      {
+        "input": "5\n+X+\nOXO\nOX.\nO+.\n+OX\nX+O\n.XO\nOX.\n+++\nO.+\nX.O\n+..\n.++\nX.O\n+..\n",
+        "output": "X\nO\n+\nDRAW\nDRAW\n"
+      }
+    ],
+    "judge": "sample-only",
+    "judge_limit": "官方完整测试数据不公开，判分仅使用题面样例；通过样例不代表通过全部测试"
+  }
+}

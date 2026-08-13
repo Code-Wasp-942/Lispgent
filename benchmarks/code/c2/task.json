@@ -1,0 +1,31 @@
+{
+  "id": "code_c2",
+  "category": "code",
+  "prompt": "请编写一个 Python 函数实现「阶乘」，函数名 factorial，保存为 state/sol_code_c2.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "solution": "state/sol_code_c2.py",
+    "tests": [
+      {
+        "func": "factorial",
+        "args": [
+          5
+        ],
+        "expect": 120
+      },
+      {
+        "func": "factorial",
+        "args": [
+          0
+        ],
+        "expect": 1
+      },
+      {
+        "func": "factorial",
+        "args": [
+          3
+        ],
+        "expect": 6
+      }
+    ]
+  }
+}

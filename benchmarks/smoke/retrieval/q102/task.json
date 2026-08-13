@@ -1,0 +1,8 @@
+{
+  "id": "retrieval_q102",
+  "category": "retrieval",
+  "prompt": "文档路径：benchmarks/smoke/retrieval/corpus/smoke_doc2.txt。问题：铁的化学符号是什么？请只回答该值。",
+  "meta": {
+    "expect": "Fe"
+  }
+}

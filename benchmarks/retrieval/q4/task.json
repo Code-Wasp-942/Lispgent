@@ -1,0 +1,8 @@
+{
+  "id": "retrieval_q4",
+  "category": "retrieval",
+  "prompt": "文档路径：benchmarks/retrieval/corpus/doc4.txt。问题：Python之父是什么？请只回答该值。",
+  "meta": {
+    "expect": "Guido van Rossum"
+  }
+}

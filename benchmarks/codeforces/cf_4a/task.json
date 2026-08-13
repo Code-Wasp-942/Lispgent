@@ -1,0 +1,25 @@
+{
+  "id": "codeforces_cf_4a",
+  "category": "codeforces",
+  "prompt": "Codeforces 题目 4A「Watermelon」（rating 800）。\n\nOne hot summer day Pete and his friend Billy decided to buy a watermelon. They chose the biggest and the ripest one, in their opinion. After that the watermelon was weighed, and the scales showed w kilos. They rushed home, dying of thirst, and decided to divide the berry, however they faced a hard problem.\n\nPete and Billy are great fans of even numbers, that's why they want to divide the watermelon in such a way that each of the two parts weighs even number of kilos, at the same time it is not obligatory that the parts are equal. The boys are extremely tired and want to start their meal as soon as possible, that's why you should help them and find out, if they can divide the watermelon in the way they want. For sure, each of them should get a part of positive weight.\n\nInput:\nInputThe first (and the only) input line contains integer number w (1 ≤ w ≤ 100) — the weight of the watermelon bought by the boys.\n\nOutput:\nOutputPrint YES, if the boys can divide the watermelon into two parts, each of them weighing even number of kilos; and NO in the opposite case.\n\n请编写完整的 Python 解答（从 stdin 读入、向 stdout 输出），保存为 state/sol_cf_4a.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "contestId": 4,
+    "index": "A",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "math"
+    ],
+    "name": "Watermelon",
+    "url": "https://codeforces.com/problemset/problem/4/A",
+    "solution": "state/sol_cf_4a.py",
+    "samples": [
+      {
+        "input": "8\n",
+        "output": "YES\n"
+      }
+    ],
+    "judge": "sample-only",
+    "judge_limit": "官方完整测试数据不公开，判分仅使用题面样例；通过样例不代表通过全部测试"
+  }
+}

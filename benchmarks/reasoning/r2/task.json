@@ -1,0 +1,8 @@
+{
+  "id": "reasoning_r2",
+  "category": "reasoning",
+  "prompt": "计算表达式：(17-5)*3+8。只回答最终数值。",
+  "meta": {
+    "expect": 44
+  }
+}

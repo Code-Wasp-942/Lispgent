@@ -1,0 +1,24 @@
+{
+  "id": "code_c5",
+  "category": "code",
+  "prompt": "请编写一个 Python 函数实现「回文」，函数名 is_palindrome，保存为 state/sol_code_c5.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "solution": "state/sol_code_c5.py",
+    "tests": [
+      {
+        "func": "is_palindrome",
+        "args": [
+          "aba"
+        ],
+        "expect": true
+      },
+      {
+        "func": "is_palindrome",
+        "args": [
+          "abc"
+        ],
+        "expect": false
+      }
+    ]
+  }
+}

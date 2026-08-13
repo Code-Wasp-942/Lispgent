@@ -1,0 +1,8 @@
+{
+  "id": "retrieval_q101",
+  "category": "retrieval",
+  "prompt": "文档路径：benchmarks/smoke/retrieval/corpus/smoke_doc1.txt。问题：蜂蜜主要成分是什么？请只回答该值。",
+  "meta": {
+    "expect": "葡萄糖和果糖"
+  }
+}

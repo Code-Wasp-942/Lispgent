@@ -1,0 +1,8 @@
+{
+  "id": "reasoning_r102",
+  "category": "reasoning",
+  "prompt": "计算表达式：(20-8)/2。只回答最终数值。",
+  "meta": {
+    "expect": 6.0
+  }
+}

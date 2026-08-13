@@ -1,0 +1,8 @@
+{
+  "id": "retrieval_q1",
+  "category": "retrieval",
+  "prompt": "文档路径：benchmarks/retrieval/corpus/doc1.txt。问题：光合作用的场所是什么？请只回答该值。",
+  "meta": {
+    "expect": "叶绿体"
+  }
+}

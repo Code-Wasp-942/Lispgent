@@ -1,0 +1,8 @@
+{
+  "id": "reasoning_r4",
+  "category": "reasoning",
+  "prompt": "计算表达式：2**10-24。只回答最终数值。",
+  "meta": {
+    "expect": 1000
+  }
+}

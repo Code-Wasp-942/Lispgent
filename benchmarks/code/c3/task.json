@@ -1,0 +1,24 @@
+{
+  "id": "code_c3",
+  "category": "code",
+  "prompt": "请编写一个 Python 函数实现「反转字符串」，函数名 reverse，保存为 state/sol_code_c3.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "solution": "state/sol_code_c3.py",
+    "tests": [
+      {
+        "func": "reverse",
+        "args": [
+          "abc"
+        ],
+        "expect": "cba"
+      },
+      {
+        "func": "reverse",
+        "args": [
+          "hello"
+        ],
+        "expect": "olleh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "codeforces_cf_899c",
+  "category": "codeforces",
+  "prompt": "Codeforces 题目 899C「Dividing the numbers」（rating 1300）。\n\nPetya has n integers: 1, 2, 3, ..., n. He wants to split these integers in two non-empty groups in such a way that the absolute difference of sums of integers in each group is as small as possible. \n\nHelp Petya to split the integers. Each of n integers should be exactly in one group.\n\nInput:\nInputThe first line contains a single integer n (2 ≤ n ≤ 60 000) — the number of integers Petya has.\n\nOutput:\nOutputPrint the smallest possible absolute difference in the first line.\n\nIn the second line print the size of the first group, followed by the integers in that group. You can print these integers in arbitrary order. If there are multiple answers, print any of them.\n\n请编写完整的 Python 解答（从 stdin 读入、向 stdout 输出），保存为 state/sol_cf_899c.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "contestId": 899,
+    "index": "C",
+    "rating": 1300,
+    "tags": [
+      "constructive algorithms",
+      "graphs",
+      "math"
+    ],
+    "name": "Dividing the numbers",
+    "url": "https://codeforces.com/problemset/problem/899/C",
+    "solution": "state/sol_cf_899c.py",
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "0\n2 1 4 \n"
+      },
+      {
+        "input": "2\n",
+        "output": "1\n1 1 \n"
+      }
+    ],
+    "judge": "sample-only",
+    "judge_limit": "官方完整测试数据不公开，判分仅使用题面样例；通过样例不代表通过全部测试"
+  }
+}

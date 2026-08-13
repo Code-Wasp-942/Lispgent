@@ -1,0 +1,29 @@
+{
+  "id": "codeforces_cf_13a",
+  "category": "codeforces",
+  "prompt": "Codeforces 题目 13A「Numbers」（rating 1000）。\n\nLittle Petya likes numbers a lot. He found that number 123 in base 16 consists of two digits: the first is 7 and the second is 11. So the sum of digits of 123 in base 16 is equal to 18.\n\nNow he wonders what is an average value of sum of digits of the number A written in all bases from 2 to A - 1.\n\nNote that all computations should be done in base 10. You should find the result as an irreducible fraction, written in base 10.\n\nInput:\nInputInput contains one integer number A (3 ≤ A ≤ 1000).\n\nOutput:\nOutputOutput should contain required average value in format «X/Y», where X is the numerator and Y is the denominator.\n\n请编写完整的 Python 解答（从 stdin 读入、向 stdout 输出），保存为 state/sol_cf_13a.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "contestId": 13,
+    "index": "A",
+    "rating": 1000,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "name": "Numbers",
+    "url": "https://codeforces.com/problemset/problem/13/A",
+    "solution": "state/sol_cf_13a.py",
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "7/3\n"
+      },
+      {
+        "input": "3\n",
+        "output": "2/1\n"
+      }
+    ],
+    "judge": "sample-only",
+    "judge_limit": "官方完整测试数据不公开，判分仅使用题面样例；通过样例不代表通过全部测试"
+  }
+}

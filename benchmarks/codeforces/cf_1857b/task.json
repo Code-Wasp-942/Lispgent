@@ -1,0 +1,26 @@
+{
+  "id": "codeforces_cf_1857b",
+  "category": "codeforces",
+  "prompt": "Codeforces 题目 1857B「Maximum Rounding」（rating 1100）。\n\nGiven a natural number $$$x$$$. You can perform the following operation: \n\n  choose a positive integer $$$k$$$ and round $$$x$$$ to the $$$k$$$-th digit Note that the positions are numbered from right to left, starting from zero. If the number has $$$k$$$ digits, it is considered that the digit at the $$$k$$$-th position is equal to $$$0$$$.\n\nThe rounding is done as follows: \n\n  if the digit at the $$$(k-1)$$$-th position is greater than or equal to $$$5$$$, then the digit at the $$$k$$$-th position is increased by $$$1$$$, otherwise the digit at the $$$k$$$-th position remains unchanged (mathematical rounding is used). \n\n if before the operations the digit at the $$$k$$$-th position was $$$9$$$, and it should be increased by $$$1$$$, then we search for the least position $$$k'$$$ ($$$k' \\gt k$$$), where the digit at the $$$k'$$$-th position is less than $$$9$$$ and add $$$1$$$ to the digit at the $$$k'$$$-th position. Then we assign $$$k=k'$$$. \n\n after that, all digits which positions are less than $$$k$$$ are replaced with zeros.Your task is to make $$$x$$$ as large as possible, if you can perform the operation as many times as you want.\n\nFor example, if $$$x$$$ is equal to $$$3451$$$, then if you choose consecutively: \n\n  $$$k=1$$$, then after the operation $$$x$$$ will become $$$3450$$$  $$$k=2$$$, then after the operation $$$x$$$ will become $$$3500$$$  $$$k=3$$$, then after the operation $$$x$$$ will become $$$4000$$$  $$$k=4$$$, then after the operation $$$x$$$ will become $$$0$$$  To maximize the answer, you need to choose $$$k=2$$$ first, and then $$$k=3$$$, then the number will become $$$4000$$$.\n\nInput:\nInputThe first line contains a single integer $$$t$$$ ($$$1\\le t\\le 10^4$$$) — the number of test cases.\n\nEach test case consists of positive integer $$$x$$$ with a length of up to $$$2 \\cdot 10^5$$$. It is guaranteed that there are no leading zeros in the integer.\n\nIt is guaranteed that the sum of the lengths of all integers $$$x$$$ over all test cases does not exceed $$$2 \\cdot 10^5$$$.\n\nOutput:\nOutputFor each set of input data, output the maximum possible value of $$$x$$$ after the operations. The number should not have leading zeros in its representation.\n\n请编写完整的 Python 解答（从 stdin 读入、向 stdout 输出），保存为 state/sol_cf_1857b.py。写完后回答 Final: 已完成。",
+  "meta": {
+    "contestId": 1857,
+    "index": "B",
+    "rating": 1100,
+    "tags": [
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "name": "Maximum Rounding",
+    "url": "https://codeforces.com/problemset/problem/1857/B",
+    "solution": "state/sol_cf_1857b.py",
+    "samples": [
+      {
+        "input": "10\n1\n5\n99\n913\n1980\n20444\n20445\n60947\n419860\n40862016542130810467\n",
+        "output": "1\n10\n100\n1000\n2000\n20444\n21000\n100000\n420000\n41000000000000000000\n"
+      }
+    ],
+    "judge": "sample-only",
+    "judge_limit": "官方完整测试数据不公开，判分仅使用题面样例；通过样例不代表通过全部测试"
+  }
+}
